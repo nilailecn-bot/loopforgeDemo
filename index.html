@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在线番茄时钟</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top-bar">
+      <span id="phase-label" class="phase-label">专注</span>
+      <span id="count-label" class="count-label">今日番茄：0</span>
+    </header>
+
+    <div id="time-display" class="time-display">25:00</div>
+
+    <div class="controls">
+      <button id="btn-start" type="button" class="btn btn-primary">开始</button>
+      <button id="btn-pause" type="button" class="btn" disabled>暂停</button>
+      <button id="btn-resume" type="button" class="btn" disabled>继续</button>
+      <button id="btn-reset" type="button" class="btn" disabled>重置</button>
+    </div>
+
+    <div class="config">
+      <label>专注时长（分钟）<input id="focus-min" type="number" min="0.01" step="0.01" value="25"></label>
+      <label>短休时长（分钟）<input id="break-min" type="number" min="0.01" step="0.01" value="5"></label>
+      <button id="btn-save-config" type="button" class="btn">保存</button>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
