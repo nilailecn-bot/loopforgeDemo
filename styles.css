@@ -88,6 +88,14 @@ body {
 
 .btn-primary:hover:not(:disabled) { background: #b91c1c; }
 
+.btn-secondary {
+  background: #fef3c7;
+  border-color: #fbbf24;
+  color: #92400e;
+}
+
+.btn-secondary:hover:not(:disabled) { background: #fde68a; }
+
 .config {
   display: flex;
   gap: 12px;

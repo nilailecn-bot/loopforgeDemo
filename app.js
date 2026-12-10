@@ -24,7 +24,8 @@
     resetBtn: document.getElementById('btn-reset'),
     focusInput: document.getElementById('focus-min'),
     breakInput: document.getElementById('break-min'),
-    saveConfigBtn: document.getElementById('btn-save-config')
+    saveConfigBtn: document.getElementById('btn-save-config'),
+    skipBtn: document.getElementById('btn-skip')
   };
 
   /* ---------- 存储（localStorage 不可用时降级为内存，RK3） ---------- */
@@ -113,6 +114,7 @@
     els.pauseBtn.disabled = state.runState !== 'running';
     els.resumeBtn.disabled = state.runState !== 'paused';
     els.resetBtn.disabled = state.runState === 'idle';
+    els.skipBtn.disabled = !(state.phase === 'short-break' && state.runState !== 'idle');
   }
 
   function stopTick() {
@@ -184,6 +186,13 @@
     render();
   }
 
+  /* 提前结束当前阶段：跳过剩余时间，直接进入下一阶段（静默，不播放提示音） */
+  function skipPhase() {
+    stopTick();
+    var nextPhase = state.phase === 'short-break' ? 'focus' : 'short-break';
+    startPhase(nextPhase);
+  }
+
   /* ---------- 提醒：声音 + 标题闪烁（不使用 Notification API） ---------- */
   var audioCtx = null;
 
@@ -252,6 +261,7 @@
   els.resumeBtn.addEventListener('click', resume);
   els.resetBtn.addEventListener('click', reset);
   els.saveConfigBtn.addEventListener('click', saveConfigFromInputs);
+  els.skipBtn.addEventListener('click', skipPhase);
   document.addEventListener('click', stopFlash); /* 点击页面即停止闪烁 */
   window.addEventListener('beforeunload', stopFlash);
 
